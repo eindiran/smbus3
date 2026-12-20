@@ -7,6 +7,7 @@ Main tests for SMBus class, i2c_msg, and I2cFunc.
 
 import unittest
 from contextlib import contextmanager
+from ctypes import c_ulong, sizeof
 from unittest import mock
 
 from smbus3 import I2C_M_Bitflag, I2cFunc, SMBus, i2c_msg
@@ -62,6 +63,8 @@ def mock_ioctl_limited(fd, command, msg):
     # Reproduce i2c capability of a Raspberry Pi 3 w/o PEC support and w/o
     # 10bit addressing support
     if command == I2C_FUNCS:
+        # The kernel writes an unsigned long
+        assert sizeof(msg) == sizeof(c_ulong)
         msg.value = MOCK_I2C_FUNC_LIMITED
         print(f"Setting msg val: 0x{msg.value:X}")
         return
@@ -101,6 +104,8 @@ def mock_ioctl_full(fd, command, msg):
     # Reproduce i2c capability w/ PEC support and w/
     # 10bit addressing support
     if command == I2C_FUNCS:
+        # The kernel writes an unsigned long
+        assert sizeof(msg) == sizeof(c_ulong)
         msg.value = MOCK_I2C_FUNC_FULL
         print(f"Setting msg val: 0x{msg.value:X}")
         return
