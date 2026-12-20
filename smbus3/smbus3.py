@@ -11,6 +11,7 @@ from ctypes import (
     c_uint8,
     c_uint16,
     c_uint32,
+    c_ulong,
     create_string_buffer,
     string_at,
 )
@@ -461,9 +462,12 @@ class SMBus:
         Returns a 32-bit value stating supported I2C functions.
         Private.
 
+        The kernel writes an ``unsigned long``, which is 64 bits wide on
+        64-bit platforms.
+
         :rtype: int
         """
-        f = c_uint32()
+        f = c_ulong()
         ioctl(self.fd, I2C_FUNCS, f)
         return f.value
 

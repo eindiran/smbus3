@@ -4,6 +4,13 @@ Changelog
 Notable changes to `smbus3 <https://github.com/eindiran/smbus3>`__ are
 recorded here.
 
+[Unreleased]
+------------
+
+- Fix ``SMBus.open()`` failing with ``SystemError: buffer overflow`` on
+  64-bit platforms with Python 3.14: the ``I2C_FUNCS`` ioctl writes an
+  ``unsigned long``, not a 32-bit value.
+
 [0.5.5] - 2024-06-28
 --------------------
 
